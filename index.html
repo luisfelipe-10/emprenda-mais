@@ -1,0 +1,147 @@
+<!-- DOCTYPE mostra pro navegador que é HTML-->
+<!DOCTYPE html>
+<!-- lang="pt-BR" = deixa o site em portugues-->
+<html lang="pt-BR">
+<head>
+  <!-- charset = acentos funcionam -->
+  <meta charset="UTF-8">
+  <!-- viewport = para ver o site no celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título que aparece na barra do navegador -->
+  <title>Curso de Empreendedorismo - Crie e Escale seu Negócio</title>
+  <!-- junta o arquivo CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--MENU DO SITE -->
+  <header>
+    <!-- Logo do curso -->
+    <h1>EMPREENDA+</h1>
+    <!-- Menu de navegação -->
+    <nav>
+      <a href="#modulos">Módulos</a>
+      <a href="#preco">Preço</a>
+      <a href="#tarefas">Minhas Tarefas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <!-- Botão Modo Escuro -->
+    <!-- Ao clicar o tema muda, se estiver claro fica escuro e vise versa -->
+    <button id="btnModoEscuro">🌙 Modo Escuro</button>
+  </header>
+
+  <!-- lugar da venda-->
+  <section class="hero">
+    <!-- Título de venda -->
+    <h2>Curso de Empreendedorismo</h2>
+    <!-- Descrição para interessar o consumidor -->
+    <p>Aprenda a criar e escalar seu negócio do zero, mesmo sem dinheiro.</p>
+    <!-- Preço chamativo -->
+    <h3>De R$ 497 por <span>R$ 97</span></h3>
+    <!-- Botão CTA que abre o Modal -->
+    <!-- CTA = botão de compra -->
+    <button id="btnAbrirModal" class="cta">QUERO COMEÇAR AGORA</button>
+    <!-- Imagem do curso -->
+   <!-- Imagem do curso -->
+<img src="curso.jpg" alt="Curso de Empreendedorismo" class="imagem-curso">
+  </section>
+
+  <!-- MODAL DE INSCRIÇÃO / FORMULÁRIO 1 -->
+  <!--modal1= janela que abre por cima do site -->
+  <div id="modal" class="modal-escondido">
+    <div class="modal-conteudo">
+      <!-- Botão para fechar o modal -->
+      <span id="btnFecharModal">&times;</span>
+      <h3>Garanta sua vaga!</h3>
+      <!-- FORMULÁRIO 1 - Inscrição no curso -->
+      <form id="formInscricao" action="salvar.php" method="post">
+        <input type="hidden" name="tipo" value="inscricao">
+        <!-- lugar do Nome -->
+        <label>Nome:</label>
+        <input type="text" id="nomeInscricao" name="nome" placeholder="Seu nome" maxlength="120" required>
+        <!-- lugar do E-mail -->
+        <label>E-mail:</label>
+        <input type="email" id="emailInscricao" name="email" placeholder="Seu e-mail" maxlength="254" required>
+        <!-- lugar do WhatsApp -->
+        <label>WhatsApp:</label>
+        <input type="tel" id="whatsapp" name="whatsapp" placeholder="(19) 99999-9999" maxlength="30" required>
+        <!-- Botão de enviar -->
+        <button type="submit">FINALIZAR INSCRIÇÃO</button>
+      </form>
+    </div>
+  </div>
+
+  <!--ALERTA DINÂMICO -->
+  <!-- o JS mostra mensagem de sucesso ou erro sem recarregar a página -->
+  <div id="alerta"></div>
+
+  <!-- SEÇÃO DE MÓDULOS COM FILTRO -->
+  <section id="modulos">
+    <h2>O que você vai aprender</h2>
+    <!-- FILTRO INTERATIVO -->
+    <!-- Filtra os módulos por categoria -->
+    <div class="filtros">
+      <button class="btnFiltro" data-filtro="todos">Todos</button>
+      <button class="btnFiltro" data-filtro="inicio">Início</button>
+      <button class="btnFiltro" data-filtro="marketing">Marketing</button>
+      <button class="btnFiltro" data-filtro="financas">Finanças</button>
+    </div>
+    <!-- Lista de módulos, cada um tem uma categoria -->
+    <div class="lista-modulos">
+      <div class="modulo" data-categoria="inicio"><h4>Módulo 1 - Ideia e Validação</h4><p>Como achar uma ideia que vende.</p></div>
+      <div class="modulo" data-categoria="marketing"><h4>Módulo 2 - Marketing Digital</h4><p>Como atrair clientes no Instagram.</p></div>
+      <div class="modulo" data-categoria="financas"><h4>Módulo 3 - Finanças</h4><p>Como precificar e lucrar.</p></div>
+      <div class="modulo" data-categoria="marketing"><h4>Módulo 4 - Vendas</h4><p>Como vender todos os dias.</p></div>
+      <div class="modulo" data-categoria="inicio"><h4>Módulo 5 - Plano de Negócio</h4><p>Como montar seu plano em 1 dia.</p></div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE PREÇO -->
+  <section id="preco">
+    <h2>Oferta Especial</h2>
+    <p>Acesso vitalício + Certificado + Bônus</p>
+    <button class="cta" onclick="document.getElementById('btnAbrirModal').click()">COMPRAR POR R$ 97</button>
+  </section>
+
+  <!-- GERENCIADOR DE TAREFAS -->
+  <section id="tarefas">
+    <h2>Organize seus estudos</h2>
+    <!-- Input para digitar a tarefa -->
+    <input type="text" id="inputTarefa" placeholder="Ex: Assistir Módulo 1">
+    <!-- Botão para adicionar -->
+    <button id="btnAddTarefa">Adicionar Tarefa</button>
+    <!-- Lista onde as tarefas vão aparecer -->
+    <ul id="listaTarefas"></ul>
+  </section>
+
+  <!--SIMULADOR DE IA / IDEIA DE NEGÓCIO -->
+  <section id="simulador">
+    <h2>Simulador de Ideia de Negócio</h2>
+    <p>Digite sua área e receba uma sugestão:</p>
+    <input type="text" id="inputIdeia" placeholder="Ex: comida, roupa, games">
+    <button id="btnSimular">Gerar Ideia</button>
+    <p id="resultadoIdeia"></p>
+  </section>
+
+  <!-- FORMULÁRIO 2 - CONTATO -->
+  <section id="contato">
+    <h2>Ficou com dúvida? Fala com a gente</h2>
+    <form id="formContato" action="salvar.php" method="post">
+      <input type="hidden" name="tipo" value="contato">
+      <!-- lugar do Nome -->
+      <label>Nome:</label>
+      <input type="text" id="nomeContato" name="nome" maxlength="120" required>
+      <!-- lugar da Mensagem -->
+      <label>Mensagem:</label>
+      <textarea id="mensagemContato" name="mensagem" maxlength="2000" required></textarea>
+      <button type="submit">ENVIAR MENSAGEM</button>
+    </form>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer><p>© 2026 EMPREENDA+ - Todos os direitos reservados</p></footer>
+
+  <!-- Liga o arquivo JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
